@@ -1,0 +1,345 @@
+/* ===== DISEÑO PROFESIONAL MEJORADO - CORREGIDO ===== */
+
+:host {
+  display: block;
+}
+
+/* Título principal con gradiente profesional */
+.titulo-principal-profesional {
+  text-align: center;
+  font-weight: 800;
+  font-size: 2.8rem;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.subtitulo-profesional {
+  color: #e9ecef;
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: 300;
+  margin-bottom: 3rem;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  padding: 1rem 2rem;
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Header moderno con gradiente */
+.header-profesional {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 20px;
+  padding: 2.5rem;
+  margin-bottom: 2.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  position: relative;
+  overflow: hidden;
+  color: white;
+}
+
+.header-profesional::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+  background-size: cover;
+}
+
+/* Tarjeta de estadísticas mejorada */
+.tarjeta-estadistica-profesional {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border-radius: 20px;
+  padding: 2rem;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.tarjeta-estadistica-profesional::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1);
+}
+
+.tarjeta-estadistica-profesional:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(102, 126, 234, 0.4);
+}
+
+.numero-estadistica-grande {
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+  color: white;
+}
+
+/* Panel de acciones profesional */
+.panel-acciones-profesional {
+  background: white;
+  border-radius: 20px;
+  padding: 2rem;
+  margin-bottom: 2.5rem;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Botón principal mejorado */
+.btn-principal-profesional {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border: none;
+  border-radius: 15px;
+  padding: 1rem 2rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: white;
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-principal-profesional:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(102, 126, 234, 0.6);
+  color: white;
+}
+
+.btn-principal-profesional:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Tabla profesional mejorada */
+.tabla-profesional {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.tabla-profesional table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+}
+
+.tabla-profesional thead {
+  background: linear-gradient(135deg, #2c3e50, #34495e);
+}
+
+.tabla-profesional thead th {
+  color: white;
+  border: none;
+  padding: 1.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.9rem;
+  position: relative;
+}
+
+.tabla-profesional thead th::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 3px;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  border-radius: 2px;
+}
+
+.tabla-profesional tbody tr {
+  transition: all 0.3s ease;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.tabla-profesional tbody tr:hover {
+  background: linear-gradient(90deg, rgba(102, 126, 234, 0.08), transparent);
+  transform: scale(1.01);
+}
+
+.tabla-profesional tbody td {
+  padding: 1.5rem;
+  vertical-align: middle;
+  border: none;
+  font-weight: 500;
+}
+
+/* Avatar profesional */
+.avatar-profesional {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: white;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.avatar-maria {
+  background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+}
+
+.avatar-carlos {
+  background: linear-gradient(135deg, #4ecdc4, #44a08d);
+}
+
+.avatar-default {
+  background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+}
+
+/* Badge de estado profesional */
+.badge-estado-profesional {
+  padding: 0.6rem 1.2rem;
+  border-radius: 25px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  display: inline-block;
+  text-align: center;
+}
+
+.badge-activo-profesional {
+  background: linear-gradient(135deg, #27ae60, #2ecc71);
+  color: white;
+}
+
+/* Botones de acción profesionales */
+.btn-accion-profesional {
+  border: none;
+  border-radius: 12px;
+  padding: 0.7rem 1.2rem;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  color: white;
+}
+
+.btn-editar-profesional {
+  background: linear-gradient(135deg, #f39c12, #e67e22);
+}
+
+.btn-editar-profesional:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(243, 156, 18, 0.4);
+}
+
+.btn-eliminar-profesional {
+  background: linear-gradient(135deg, #e74c3c, #c0392b);
+}
+
+.btn-eliminar-profesional:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(231, 76, 60, 0.4);
+}
+
+/* Estado vacío profesional */
+.estado-vacio-profesional {
+  background: white;
+  border-radius: 25px;
+  padding: 4rem 3rem;
+  text-align: center;
+  border: 2px dashed rgba(102, 126, 234, 0.3);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.icono-vacio-profesional {
+  font-size: 5rem;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 2rem;
+}
+
+/* Espaciado mejorado */
+.espaciado-seccion {
+  margin-bottom: 3rem;
+}
+
+.espaciado-elemento {
+  margin-bottom: 2rem;
+}
+
+/* Formulario centrado debajo del botón */
+.formulario-delgado {
+  background: white;
+  border-radius: 15px;
+  padding: 0;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  border: none;
+  margin-top: 2rem;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  border-left: 4px solid #667eea;
+  overflow: hidden;
+}
+
+/* Estilos específicos para el formulario de estudiante */
+.student-form-container {
+  display: block;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .titulo-principal-profesional {
+    font-size: 2rem;
+  }
+  
+  .header-profesional {
+    padding: 1.5rem;
+  }
+  
+  .tarjeta-estadistica-profesional {
+    padding: 1.5rem;
+  }
+  
+  .numero-estadistica-grande {
+    font-size: 2.5rem;
+  }
+  
+  .tabla-profesional thead th,
+  .tabla-profesional tbody td {
+    padding: 1rem;
+    font-size: 0.85rem;
+  }
+  
+  .btn-accion-profesional {
+    padding: 0.5rem 1rem;
+    font-size: 0.8rem;
+  }
+  
+  .formulario-delgado {
+    margin: 1rem;
+  }
+}

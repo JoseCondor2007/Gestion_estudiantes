@@ -1,0 +1,126 @@
+<div class="formulario-delgado">
+  <div class="card">
+    <div class="card-header">
+      <h5 class="card-title">
+        <i class="bi bi-person-plus"></i>
+        {{isEditMode ? 'Editar Estudiante' : 'Registrar Nuevo Estudiante'}}
+      </h5>
+      
+      <!-- Indicador de modo edición -->
+      <div *ngIf="isEditMode" class="editing-indicator">
+        <span class="badge badge-editing">
+          📝 Editando: {{ studentForm.get('nombre')?.value || 'Sin nombre' }}
+        </span>
+      </div>
+    </div>
+    <div class="card-body">
+      <!-- ✅ FORMULARIO REACTIVO CORREGIDO -->
+      <form [formGroup]="studentForm" (ngSubmit)="saveStudent()" class="student-form">
+        
+        <!-- Campo Nombre -->
+        <div class="form-group">
+          <label class="form-label required">Nombre Completo</label>
+          <input 
+            type="text" 
+            formControlName="nombre"
+            class="form-control"
+            [class.is-invalid]="nombre?.invalid && nombre?.touched"
+            [class.is-valid]="nombre?.valid && nombre?.touched"
+            placeholder="Ingrese el nombre completo"
+            [disabled]="isSubmitting">
+          
+          <!-- ✅ MENSAJES DE ERROR REACTIVOS -->
+          <div *ngIf="nombre?.invalid && nombre?.touched" class="invalid-feedback">
+            <div *ngIf="nombre?.errors?.['required']">El nombre es obligatorio</div>
+            <div *ngIf="nombre?.errors?.['minlength']">
+              Mínimo 3 caracteres (actual: {{nombre?.errors?.['minlength']?.actualLength}}/3)
+            </div>
+          </div>
+          
+          <div *ngIf="nombre?.valid && nombre?.touched" class="form-text">
+            ✓ Nombre válido
+          </div>
+        </div>
+
+        <!-- Campo Correo -->
+        <div class="form-group">
+          <label class="form-label required">Correo Electrónico</label>
+          <input 
+            type="email" 
+            formControlName="correo"
+            class="form-control"
+            [class.is-invalid]="correo?.invalid && correo?.touched"
+            [class.is-valid]="correo?.valid && correo?.touched"
+            placeholder="ejemplo@correo.com"
+            [disabled]="isSubmitting">
+          
+          <!-- ✅ MENSAJES DE ERROR REACTIVOS -->
+          <div *ngIf="correo?.invalid && correo?.touched" class="invalid-feedback">
+            <div *ngIf="correo?.errors?.['required']">El correo es obligatorio</div>
+            <div *ngIf="correo?.errors?.['email']">Formato de correo inválido</div>
+          </div>
+          
+          <div *ngIf="correo?.valid && correo?.touched" class="form-text">
+            ✓ Correo válido
+          </div>
+        </div>
+
+        <!-- Campo Teléfono -->
+        <div class="form-group">
+          <label class="form-label">Teléfono</label>
+          <input 
+            type="tel" 
+            formControlName="telefono"
+            class="form-control"
+            [class.is-valid]="telefono?.valid && telefono?.touched"
+            placeholder="123-456-7890"
+            [disabled]="isSubmitting">
+          <div class="form-text">
+            📞 Opcional - Formato: 123-456-7890
+          </div>
+        </div>
+
+        <!-- Campo Estado -->
+        <div class="form-group">
+          <label class="form-label">Estado</label>
+          <select 
+            formControlName="estado"
+            class="form-select"
+            [disabled]="isSubmitting">
+            <option value="activo">Activo</option>
+            <option value="inactivo">Inactivo</option>
+          </select>
+        </div>
+
+        <!-- Botones -->
+        <div class="form-actions">
+          <button 
+            type="button" 
+            class="btn btn-secondary" 
+            (click)="onCancel()"
+            [disabled]="isSubmitting">
+            Cancelar
+          </button>
+          
+          <!-- ✅ BOTÓN DESHABILITADO CUANDO EL FORMULARIO ES INVÁLIDO -->
+          <button type="submit" 
+                  class="btn btn-primary"
+                  [disabled]="isSubmitting || studentForm.invalid">
+            <span *ngIf="isSubmitting" class="spinner-border spinner-border-sm me-2"></span>
+            {{ isEditMode ? 'Actualizar Estudiante' : 'Guardar Estudiante' }}
+          </button>
+        </div>
+        
+        <!-- ✅ DEBUG: Estado del formulario (opcional, quitar en producción) -->
+        <div class="debug-info" style="margin-top: 20px; padding: 10px; background: #f5f5f5; border-radius: 5px; font-size: 12px;">
+          <strong>Debug Formulario Reactivo:</strong><br>
+          Válido: {{ studentForm.valid }} | 
+          Inválido: {{ studentForm.invalid }} | 
+          Pristine: {{ studentForm.pristine }} | 
+          Touched: {{ studentForm.touched }}<br>
+          Valores: {{ studentForm.value | json }}
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

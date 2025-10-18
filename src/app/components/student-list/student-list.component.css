@@ -1,0 +1,943 @@
+:host {
+  display: block;
+}
+
+/* Contenedor principal */
+.contenedor-principal {
+  min-height: 100vh;
+  background: linear-gradient(-45deg, #f8f9fa, #e9ecef, #dee2e6, #ced4da);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+  padding: 20px 0;
+}
+
+/* ANIMACIÓN DE FONDO EN MOVIMIENTO */
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* ===== FORMULARIO CON COLOR MORADO EN MOVIMIENTO ===== */
+.formulario-delgado {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 0;
+  box-shadow: 0 15px 35px rgba(155, 89, 182, 0.2);
+  border: 1px solid rgba(155, 89, 182, 0.3);
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  max-width: 100%;
+  overflow: hidden;
+  border-left: 4px solid #9b59b6;
+  animation: formSlideDown 0.4s ease-out;
+}
+
+@keyframes formSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* HEADER DEL FORMULARIO CON GRADIENTE ANIMADO */
+.formulario-delgado .card-header {
+  background: linear-gradient(-45deg, #9b59b6, #8e44ad, #6c3483, #5b2c6f);
+  background-size: 400% 400%;
+  animation: gradientMove 6s ease infinite;
+  color: white;
+  border-bottom: none;
+  padding: 1.5rem 2rem;
+  border-radius: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ANIMACIÓN QUE HACE QUE EL COLOR SE MUEVA */
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* EFECTO DE BRILLO EN EL HEADER */
+.formulario-delgado .card-header::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+  animation: shine 8s infinite linear;
+}
+
+@keyframes shine {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.formulario-delgado .card-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 3px;
+  background: linear-gradient(90deg, #ffffff, rgba(255,255,255,0.7));
+  border-radius: 2px;
+}
+
+.formulario-delgado .card-title {
+  font-weight: 700;
+  font-size: 1.3rem;
+  margin: 0;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* CUERPO DEL FORMULARIO */
+.formulario-delgado .card-body {
+  padding: 2.5rem;
+  background: linear-gradient(135deg, #f8f9fa, #f0f2f5);
+}
+
+/* GRID DE FORMULARIO */
+.formulario-delgado .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* CAMPOS DEL FORMULARIO - CON ACENTOS MORADOS */
+.formulario-delgado .form-group {
+  margin-bottom: 1.5rem;
+}
+
+.formulario-delgado .form-label {
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 0.8rem;
+  font-size: 0.95rem;
+  display: block;
+  letter-spacing: 0.3px;
+}
+
+.formulario-delgado .form-control {
+  border-radius: 12px;
+  border: 2px solid #e9ecef;
+  padding: 14px 16px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background: white;
+  width: 100%;
+  box-shadow: 0 2px 8px rgba(155, 89, 182, 0.1);
+  position: relative;
+}
+
+.formulario-delgado .form-control:focus {
+  border-color: #9b59b6;
+  box-shadow: 0 0 0 0.3rem rgba(155, 89, 182, 0.15);
+  background: white;
+  transform: translateY(-2px);
+}
+
+.formulario-delgado .form-control.is-invalid {
+  border-color: #e74c3c;
+  background: #fff5f5;
+}
+
+.formulario-delgado .form-control.is-valid {
+  border-color: #27ae60;
+  background: #f0fff4;
+}
+
+/* MENSAJES DE ERROR */
+.formulario-delgado .invalid-feedback {
+  color: #e74c3c;
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+  display: block;
+  background: rgba(231, 76, 60, 0.1);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  border-left: 4px solid #e74c3c;
+}
+
+/* TEXTO DE AYUDA */
+.formulario-delgado .form-text {
+  color: #6c757d;
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+  background: rgba(155, 89, 182, 0.08);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  border-left: 4px solid #9b59b6;
+  font-style: italic;
+}
+
+/* BOTONES DEL FORMULARIO - COLOR MORADO EN MOVIMIENTO */
+.formulario-delgado .form-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+  justify-content: flex-end;
+}
+
+.formulario-delgado .btn-submit {
+  background: linear-gradient(-45deg, #9b59b6, #8e44ad, #6c3483, #5b2c6f);
+  background-size: 400% 400%;
+  animation: gradientButton 4s ease infinite;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 30px;
+  font-weight: 700;
+  font-size: 1rem;
+  color: white;
+  box-shadow: 0 6px 20px rgba(155, 89, 182, 0.4);
+  transition: all 0.3s ease;
+  min-width: 180px;
+  position: relative;
+  overflow: hidden;
+}
+
+.formulario-delgado .btn-submit:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(155, 89, 182, 0.6);
+  animation-duration: 2s;
+}
+
+.formulario-delgado .btn-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.formulario-delgado .btn-cancel {
+  background: linear-gradient(135deg, #6c757d, #5a6268);
+  border: none;
+  border-radius: 12px;
+  padding: 14px 30px;
+  font-weight: 700;
+  font-size: 1rem;
+  color: white;
+  box-shadow: 0 6px 20px rgba(108, 117, 125, 0.3);
+  transition: all 0.3s ease;
+  min-width: 150px;
+}
+
+.formulario-delgado .btn-cancel:hover {
+  background: linear-gradient(135deg, #5a6268, #4e555b);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(108, 117, 125, 0.4);
+}
+
+/* ESTADO DEL FORMULARIO - CON GRADIENTE ANIMADO */
+.formulario-delgado .form-status {
+  background: linear-gradient(-45deg, #9b59b6, #8e44ad, #6c3483, #5b2c6f);
+  background-size: 400% 400%;
+  animation: gradientMove 6s ease infinite;
+  color: white;
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  margin-top: 1.5rem;
+  border: none;
+  font-weight: 600;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  box-shadow: 0 4px 15px rgba(155, 89, 182, 0.3);
+}
+
+.formulario-delgado .form-status.valid {
+  background: linear-gradient(-45deg, #27ae60, #2ecc71, #229954, #1e8449);
+  background-size: 400% 400%;
+  animation: gradientMove 6s ease infinite;
+  box-shadow: 0 4px 15px rgba(39, 174, 96, 0.3);
+}
+
+/* REQUIRED INDICATOR */
+.formulario-delgado .required::after {
+  content: '*';
+  color: #e74c3c;
+  margin-left: 4px;
+  font-weight: 700;
+}
+
+/* ICONOS */
+.formulario-delgado .bi {
+  margin-right: 8px;
+  font-size: 1.1em;
+}
+
+/* ANIMACIÓN PARA LA TARJETA PRINCIPAL */
+@keyframes cardSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Header profesional CON ANIMACIÓN DE COLOR EN MOVIMIENTO */
+.header-profesional {
+  background: linear-gradient(-45deg, #9b59b6, #8e44ad, #6c3483, #5b2c6f);
+  background-size: 400% 400%;
+  animation: gradientHeader 8s ease infinite, cardSlideDown 0.6s ease-out 0.1s both;
+  border-radius: 15px;
+  padding: 2.5rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 8px 32px rgba(155, 89, 182, 0.4);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ANIMACIÓN DE GRADIENTE PARA EL HEADER */
+@keyframes gradientHeader {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.header-profesional::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+  background-size: cover;
+}
+
+.espaciado-seccion {
+  margin-bottom: 2rem;
+}
+
+.espaciado-elemento {
+  margin-bottom: 1.5rem;
+}
+
+.titulo-principal-profesional {
+  font-size: 2.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #ffffff, #f8f9fa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.5rem;
+  animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+.subtitulo-profesional {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  color: rgba(255, 255, 255, 0.8);
+  animation: fadeInUp 0.8s ease-out 0.3s both;
+}
+
+/* Animación adicional para elementos que entran */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tarjeta estadística con gradiente animado */
+.tarjeta-estadistica-profesional {
+  background: linear-gradient(-45deg, rgba(255,255,255,0.2), rgba(255,255,255,0.3), rgba(255,255,255,0.2));
+  background-size: 400% 400%;
+  animation: gradientCard 6s ease infinite;
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  animation: gradientCard 6s ease infinite, fadeInUp 0.8s ease-out 0.4s both;
+}
+
+@keyframes gradientCard {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.numero-estadistica-grande {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: white;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+/* Panel de acciones CON ANIMACIÓN */
+.panel-acciones-profesional {
+  background: white;
+  border-radius: 15px;
+  padding: 1.5rem 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  animation: cardSlideDown 0.5s ease-out 0.2s both;
+}
+
+/* Botón principal profesional CON GRADIENTE ANIMADO */
+.btn-principal-profesional {
+  background: linear-gradient(-45deg, #9b59b6, #8e44ad, #6c3483, #5b2c6f);
+  background-size: 400% 400%;
+  animation: gradientButton 4s ease infinite;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(155, 89, 182, 0.4);
+  position: relative;
+  overflow: hidden;
+}
+
+@keyframes gradientButton {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.btn-principal-profesional:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(155, 89, 182, 0.6);
+  color: white;
+  animation-duration: 2s;
+}
+
+.btn-principal-profesional:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Tabla profesional - OCUPANDO TODO EL ANCHO CON ANIMACIÓN */
+.tabla-profesional {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  animation: cardSlideDown 0.5s ease-out 0.3s both;
+}
+
+.tabla-profesional .table-responsive {
+  width: 100%;
+  border-radius: 15px;
+}
+
+.tabla-profesional table {
+  width: 100%;
+  margin: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+/* Columnas que ocupan todo el ancho */
+.tabla-profesional thead th:nth-child(1) { width: 10%; } /* ID */
+.tabla-profesional thead th:nth-child(2) { width: 25%; } /* Estudiante */
+.tabla-profesional thead th:nth-child(3) { width: 30%; } /* Información de Contacto */
+.tabla-profesional thead th:nth-child(4) { width: 15%; } /* Estado */
+.tabla-profesional thead th:nth-child(5) { width: 20%; } /* Acciones */
+
+/* Cabecera de tabla con gradiente animado */
+.tabla-profesional thead th {
+  background: linear-gradient(-45deg, #9b59b6, #8e44ad, #6c3483, #5b2c6f);
+  background-size: 400% 400%;
+  animation: gradientHeader 8s ease infinite;
+  color: white;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 1rem 1.5rem;
+  border: none;
+  position: relative;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tabla-profesional thead th::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 25%;
+  height: 50%;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.tabla-profesional thead th:last-child::after {
+  display: none;
+}
+
+.tabla-profesional tbody td {
+  padding: 1.2rem 1.5rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  vertical-align: middle;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tabla-profesional tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tabla-profesional tbody tr:hover {
+  background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+  transform: scale(1.002);
+  transition: all 0.2s ease;
+}
+
+/* Avatar profesional con animación sutil */
+.avatar-profesional {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 1.2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  flex-shrink: 0;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.avatar-profesional:hover {
+  transform: scale(1.1) rotate(5deg);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.avatar-maria {
+  background: linear-gradient(-45deg, #ff6b6b, #ee5a52, #ff4757, #ff3838);
+  background-size: 400% 400%;
+  animation: gradientAvatar 6s ease infinite;
+}
+
+.avatar-carlos {
+  background: linear-gradient(-45deg, #48cae4, #0096c7, #0077b6, #023e8a);
+  background-size: 400% 400%;
+  animation: gradientAvatar 6s ease infinite;
+}
+
+.avatar-default {
+  background: linear-gradient(-45deg, #9b59b6, #8e44ad, #6c3483, #5b2c6f);
+  background-size: 400% 400%;
+  animation: gradientAvatar 6s ease infinite;
+}
+
+/* ✅ NUEVO: Avatar para estudiantes inactivos */
+.avatar-inactivo {
+  background: linear-gradient(-45deg, #95a5a6, #7f8c8d, #6c7a7d, #566573);
+  background-size: 400% 400%;
+  animation: gradientAvatar 6s ease infinite;
+  opacity: 0.7;
+}
+
+@keyframes gradientAvatar {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Badge estado profesional con animación */
+.badge-estado-profesional {
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: inline-block;
+  text-align: center;
+  width: 100%;
+  max-width: 100px;
+  margin: 0 auto;
+  transition: all 0.3s ease;
+}
+
+.badge-estado-profesional:hover {
+  transform: scale(1.05);
+}
+
+.badge-activo-profesional {
+  background: linear-gradient(-45deg, #2ecc71, #27ae60, #229954, #1e8449);
+  background-size: 400% 400%;
+  animation: gradientBadge 5s ease infinite;
+  color: white;
+}
+
+/* ✅ NUEVO: Badge para estado inactivo */
+.badge-inactivo-profesional {
+  background: linear-gradient(-45deg, #95a5a6, #7f8c8d, #6c7a7d, #566573);
+  background-size: 400% 400%;
+  animation: gradientBadge 5s ease infinite;
+  color: white;
+  opacity: 0.8;
+}
+
+@keyframes gradientBadge {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Botones de acción profesional con animación */
+.btn-accion-profesional {
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: all 0.3s ease;
+  min-width: 90px;
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-editar-profesional {
+  background: linear-gradient(-45deg, #9b59b6, #8e44ad, #6c3483, #5b2c6f);
+  background-size: 400% 400%;
+  animation: gradientButton 4s ease infinite;
+  color: white;
+}
+
+.btn-editar-profesional:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(155, 89, 182, 0.4);
+  color: white;
+  animation-duration: 2s;
+}
+
+.btn-eliminar-profesional {
+  background: linear-gradient(-45deg, #e74c3c, #c0392b, #a93226, #922b21);
+  background-size: 400% 400%;
+  animation: gradientButton 4s ease infinite;
+  color: white;
+}
+
+.btn-eliminar-profesional:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(231, 76, 60, 0.4);
+  color: white;
+  animation-duration: 2s;
+}
+
+/* ✅ NUEVO: Botón para reactivar estudiantes inactivos */
+.btn-reactivar-profesional {
+  background: linear-gradient(-45deg, #f39c12, #e67e22, #d35400, #e67e22);
+  background-size: 400% 400%;
+  animation: gradientButton 4s ease infinite;
+  color: white;
+}
+
+.btn-reactivar-profesional:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(243, 156, 18, 0.4);
+  color: white;
+  animation-duration: 2s;
+}
+
+.btn-accion-profesional:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Estado vacío profesional CON ANIMACIÓN */
+.estado-vacio-profesional {
+  background: white;
+  border-radius: 20px;
+  padding: 4rem 2rem;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border: 2px dashed rgba(155, 89, 182, 0.3);
+  width: 100%;
+  animation: cardSlideDown 0.5s ease-out 0.3s both;
+}
+
+.icono-vacio-profesional {
+  font-size: 4rem;
+  color: #9b59b6;
+  margin-bottom: 1.5rem;
+  opacity: 0.7;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+/* ✅ NUEVO: Estilos para filas de estudiantes inactivos */
+.fila-inactiva {
+  background: linear-gradient(135deg, #f8f9fa, #f1f2f6) !important;
+  opacity: 0.8;
+}
+
+.fila-inactiva:hover {
+  background: linear-gradient(135deg, #e9ecef, #dee2e6) !important;
+  opacity: 0.9;
+}
+
+.fila-inactiva td {
+  color: #6c757d !important;
+  font-style: italic;
+}
+
+/* ✅ NUEVO: Panel para estudiantes inactivos */
+.panel-inactivos-profesional {
+  background: linear-gradient(-45deg, #f8f9fa, #e9ecef, #dee2e6, #ced4da);
+  background-size: 400% 400%;
+  animation: gradientShift 10s ease infinite;
+  border-radius: 15px;
+  padding: 2rem;
+  margin-top: 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border: 2px solid rgba(149, 165, 166, 0.3);
+  animation: cardSlideDown 0.5s ease-out 0.4s both;
+}
+
+.panel-inactivos-profesional .card-header {
+  background: linear-gradient(-45deg, #95a5a6, #7f8c8d, #6c7a7d, #566573);
+  background-size: 400% 400%;
+  animation: gradientMove 6s ease infinite;
+  color: white;
+  border-radius: 12px 12px 0 0;
+  padding: 1.5rem 2rem;
+  border: none;
+}
+
+/* Enlaces de correo */
+.text-primary {
+  color: #9b59b6 !important;
+  transition: color 0.3s ease;
+}
+
+.text-primary:hover {
+  color: #8e44ad !important;
+}
+
+/* ✅ NUEVO: Enlaces para estudiantes inactivos */
+.text-inactivo {
+  color: #95a5a6 !important;
+  transition: color 0.3s ease;
+}
+
+.text-inactivo:hover {
+  color: #7f8c8d !important;
+}
+
+/* Badge ID con animación */
+.badge.bg-dark {
+  background: linear-gradient(-45deg, #9b59b6, #8e44ad, #6c3483, #5b2c6f) !important;
+  background-size: 400% 400%;
+  animation: gradientBadge 5s ease infinite;
+  border-radius: 10px !important;
+  font-size: 0.9rem !important;
+  font-weight: 700 !important;
+  display: inline-block !important;
+  min-width: 60px !important;
+  padding: 8px 12px !important;
+  box-shadow: 0 4px 8px rgba(155, 89, 182, 0.4) !important;
+  border: 2px solid rgba(255, 255, 255, 0.1) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2) !important;
+  transition: transform 0.3s ease;
+}
+
+.badge.bg-dark:hover {
+  transform: scale(1.05);
+}
+
+/* ✅ NUEVO: Badge ID para inactivos */
+.badge.bg-secondary {
+  background: linear-gradient(-45deg, #95a5a6, #7f8c8d, #6c7a7d, #566573) !important;
+  background-size: 400% 400%;
+  animation: gradientBadge 5s ease infinite;
+  border-radius: 10px !important;
+  font-size: 0.9rem !important;
+  font-weight: 700 !important;
+  display: inline-block !important;
+  min-width: 60px !important;
+  padding: 8px 12px !important;
+  box-shadow: 0 4px 8px rgba(149, 165, 166, 0.4) !important;
+  border: 2px solid rgba(255, 255, 255, 0.1) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2) !important;
+  transition: transform 0.3s ease;
+  opacity: 0.8;
+}
+
+.badge.bg-secondary:hover {
+  transform: scale(1.05);
+}
+
+/* Asegurar que todo ocupe el ancho completo */
+.col[class*="col-"] {
+  width: 100%;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .header-profesional {
+    padding: 1.5rem;
+    text-align: center;
+  }
+  
+  .titulo-principal-profesional {
+    font-size: 2rem;
+  }
+  
+  .panel-acciones-profesional {
+    padding: 1rem 1.5rem;
+  }
+  
+  .tabla-profesional {
+    border-radius: 10px;
+  }
+  
+  .tabla-profesional table {
+    table-layout: auto;
+  }
+  
+  .tabla-profesional thead th,
+  .tabla-profesional tbody td {
+    padding: 0.8rem 1rem;
+    font-size: 0.85rem;
+    white-space: normal;
+  }
+  
+  .btn-accion-profesional {
+    min-width: auto;
+    padding: 6px 12px;
+    font-size: 0.8rem;
+  }
+  
+  .avatar-profesional {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+  
+  /* Ajustar anchos en móviles */
+  .tabla-profesional thead th:nth-child(1),
+  .tabla-profesional thead th:nth-child(2),
+  .tabla-profesional thead th:nth-child(3),
+  .tabla-profesional thead th:nth-child(4),
+  .tabla-profesional thead th:nth-child(5) {
+    width: auto;
+  }
+  
+  /* FORMULARIO RESPONSIVE */
+  .formulario-delgado .card-body {
+    padding: 1.5rem;
+  }
+  
+  .formulario-delgado .form-row {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .formulario-delgado .form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .formulario-delgado .btn-submit,
+  .formulario-delgado .btn-cancel {
+    width: 100%;
+    min-width: auto;
+  }
+  
+  .formulario-delgado .card-header {
+    padding: 1rem 1.5rem;
+  }
+  
+  /* Reducir animaciones en móviles para mejor rendimiento */
+  .avatar-profesional,
+  .badge-estado-profesional,
+  .badge.bg-dark,
+  .badge.bg-secondary {
+    animation: none;
+  }
+}

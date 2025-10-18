@@ -1,0 +1,32 @@
+<div class="min-vh-100">
+  <!-- Navbar con mejor contraste -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-profesional navbar-contraste">
+    <div class="container">
+      <span class="navbar-brand">
+        <i class="bi bi-mortarboard-fill me-2"></i>
+        🎓 AcademicManager Pro
+      </span>
+      <div class="navbar-nav ms-auto">
+        <span class="nav-link text-light">
+          <i class="bi bi-calendar-check me-1"></i>
+          {{ today | date:'fullDate' }}
+        </span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contenido Principal con mejor espaciado -->
+  <main class="container container-movil py-4">
+    <app-student-list></app-student-list>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-light py-4 mt-5">
+    <div class="container text-center">
+      <p class="mb-0">
+        <i class="bi bi-c-circle me-1"></i>
+        2024 AcademicManager Pro - Sistema de Gestión Estudiantil
+      </p>
+    </div>
+  </footer>
+</div>

@@ -1,0 +1,292 @@
+/* ===== ESTILOS DEL FORMULARIO CON COLOR MORADO CONSISTENTE ===== */
+
+:host {
+  display: block !important;
+}
+
+/* CONTENEDOR DEL FORMULARIO - COLOR MORADO COHERENTE */
+.formulario-delgado {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(10px) !important;
+  border-radius: 20px !important;
+  padding: 0 !important;
+  box-shadow: 0 15px 35px rgba(155, 89, 182, 0.2) !important;
+  border: 1px solid rgba(155, 89, 182, 0.3) !important;
+  margin-top: 1rem !important;
+  margin-bottom: 1rem !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  border-left: 4px solid #9b59b6 !important;
+  animation: formSlideDown 0.4s ease-out !important;
+}
+
+@keyframes formSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* HEADER DEL FORMULARIO - COLOR MORADO IDÉNTICO AL HEADER PRINCIPAL */
+.formulario-delgado .card-header {
+  background: linear-gradient(135deg, #9b59b6, #8e44ad) !important;
+  color: white !important;
+  border-bottom: none !important;
+  padding: 1.5rem 2rem !important;
+  border-radius: 0 !important;
+  position: relative !important;
+}
+
+.formulario-delgado .card-header::after {
+  content: '' !important;
+  position: absolute !important;
+  bottom: 0 !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: 30px !important;
+  height: 3px !important;
+  background: linear-gradient(90deg, #ffffff, rgba(255,255,255,0.7)) !important;
+  border-radius: 2px !important;
+}
+
+.formulario-delgado .card-title {
+  font-weight: 700 !important;
+  font-size: 1.3rem !important;
+  margin: 0 !important;
+  color: white !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* CUERPO DEL FORMULARIO */
+.formulario-delgado .card-body {
+  padding: 2.5rem !important;
+  background: linear-gradient(135deg, #f8f9fa, #f0f2f5) !important;
+}
+
+/* GRID DE FORMULARIO */
+.formulario-delgado .form-row {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 1.5rem !important;
+  margin-bottom: 1.5rem !important;
+}
+
+/* CAMPOS DEL FORMULARIO - CON ACENTOS MORADOS */
+.formulario-delgado .form-group {
+  margin-bottom: 1.5rem !important;
+}
+
+.formulario-delgado .form-label {
+  font-weight: 700 !important;
+  color: #2c3e50 !important;
+  margin-bottom: 0.8rem !important;
+  font-size: 0.95rem !important;
+  display: block !important;
+  letter-spacing: 0.3px !important;
+}
+
+.formulario-delgado .form-control {
+  border-radius: 12px !important;
+  border: 2px solid #e9ecef !important;
+  padding: 14px 16px !important;
+  font-size: 1rem !important;
+  transition: all 0.3s ease !important;
+  background: white !important;
+  width: 100% !important;
+  box-shadow: 0 2px 8px rgba(155, 89, 182, 0.1) !important;
+}
+
+.formulario-delgado .form-control:focus {
+  border-color: #9b59b6 !important;
+  box-shadow: 0 0 0 0.3rem rgba(155, 89, 182, 0.15) !important;
+  background: white !important;
+  transform: translateY(-2px) !important;
+}
+
+.formulario-delgado .form-control.is-invalid {
+  border-color: #e74c3c !important;
+  background: #fff5f5 !important;
+}
+
+.formulario-delgado .form-control.is-valid {
+  border-color: #27ae60 !important;
+  background: #f0fff4 !important;
+}
+
+/* MENSAJES DE ERROR */
+.formulario-delgado .invalid-feedback {
+  color: #e74c3c !important;
+  font-weight: 600 !important;
+  font-size: 0.85rem !important;
+  margin-top: 0.5rem !important;
+  display: block !important;
+  background: rgba(231, 76, 60, 0.1) !important;
+  padding: 0.75rem 1rem !important;
+  border-radius: 8px !important;
+  border-left: 4px solid #e74c3c !important;
+}
+
+/* TEXTO DE AYUDA */
+.formulario-delgado .form-text {
+  color: #6c757d !important;
+  font-size: 0.85rem !important;
+  margin-top: 0.5rem !important;
+  background: rgba(155, 89, 182, 0.08) !important;
+  padding: 0.75rem 1rem !important;
+  border-radius: 8px !important;
+  border-left: 4px solid #9b59b6 !important;
+  font-style: italic !important;
+}
+
+/* BOTONES DEL FORMULARIO - COLOR MORADO CONSISTENTE */
+.formulario-delgado .form-actions {
+  display: flex !important;
+  gap: 1rem !important;
+  margin-top: 2rem !important;
+  justify-content: flex-end !important;
+}
+
+.formulario-delgado .btn-submit {
+  background: linear-gradient(135deg, #9b59b6, #8e44ad) !important;
+  border: none !important;
+  border-radius: 12px !important;
+  padding: 14px 30px !important;
+  font-weight: 700 !important;
+  font-size: 1rem !important;
+  color: white !important;
+  box-shadow: 0 6px 20px rgba(155, 89, 182, 0.4) !important;
+  transition: all 0.3s ease !important;
+  min-width: 180px !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.formulario-delgado .btn-submit:hover:not(:disabled) {
+  background: linear-gradient(135deg, #8e44ad, #7d3c98) !important;
+  transform: translateY(-3px) !important;
+  box-shadow: 0 12px 30px rgba(155, 89, 182, 0.6) !important;
+}
+
+.formulario-delgado .btn-submit:disabled {
+  opacity: 0.6 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+}
+
+.formulario-delgado .btn-cancel {
+  background: linear-gradient(135deg, #6c757d, #5a6268) !important;
+  border: none !important;
+  border-radius: 12px !important;
+  padding: 14px 30px !important;
+  font-weight: 700 !important;
+  font-size: 1rem !important;
+  color: white !important;
+  box-shadow: 0 6px 20px rgba(108, 117, 125, 0.3) !important;
+  transition: all 0.3s ease !important;
+  min-width: 150px !important;
+}
+
+.formulario-delgado .btn-cancel:hover {
+  background: linear-gradient(135deg, #5a6268, #4e555b) !important;
+  transform: translateY(-3px) !important;
+  box-shadow: 0 12px 30px rgba(108, 117, 125, 0.4) !important;
+}
+
+/* ESTADO DEL FORMULARIO - CON ACENTO MORADO */
+.formulario-delgado .form-status {
+  background: linear-gradient(135deg, #9b59b6, #8e44ad) !important;
+  color: white !important;
+  border-radius: 12px !important;
+  padding: 1rem 1.5rem !important;
+  margin-top: 1.5rem !important;
+  border: none !important;
+  font-weight: 600 !important;
+  text-align: center !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.5rem !important;
+  box-shadow: 0 4px 15px rgba(155, 89, 182, 0.3) !important;
+  border-left: 4px solid #8e44ad !important;
+}
+
+.formulario-delgado .form-status.valid {
+  background: linear-gradient(135deg, #27ae60, #2ecc71) !important;
+  box-shadow: 0 4px 15px rgba(39, 174, 96, 0.3) !important;
+  border-left: 4px solid #2ecc71 !important;
+}
+
+/* REQUIRED INDICATOR */
+.formulario-delgado .required::after {
+  content: '*' !important;
+  color: #e74c3c !important;
+  margin-left: 4px !important;
+  font-weight: 700 !important;
+}
+
+/* ICONOS */
+.formulario-delgado .bi {
+  margin-right: 8px !important;
+  font-size: 1.1em !important;
+}
+
+/* EFECTO DE BRILLO EN EL HEADER (COMO EL HEADER PRINCIPAL) */
+.formulario-delgado .card-header {
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.formulario-delgado .card-header::before {
+  content: '' !important;
+  position: absolute !important;
+  top: -50% !important;
+  left: -50% !important;
+  width: 200% !important;
+  height: 200% !important;
+  background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent) !important;
+  animation: shine 6s infinite linear !important;
+}
+
+@keyframes shine {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .formulario-delgado {
+    margin: 0.5rem !important;
+    border-radius: 15px !important;
+  }
+  
+  .formulario-delgado .card-body {
+    padding: 1.5rem !important;
+  }
+  
+  .formulario-delgado .form-row {
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+  }
+  
+  .formulario-delgado .form-actions {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  
+  .formulario-delgado .btn-submit,
+  .formulario-delgado .btn-cancel {
+    width: 100% !important;
+    min-width: auto !important;
+  }
+  
+  .formulario-delgado .card-header {
+    padding: 1rem 1.5rem !important;
+  }
+}
